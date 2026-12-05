@@ -1,0 +1,304 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.role-badge {
+    background-color: rgba(255, 255, 255, 0.18);
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Tab Bar */
+.tab-bar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 2rem;
+}
+
+.tab-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.tab-btn {
+    padding: 0.55rem 1.2rem;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #334155;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    border-color: #1e3a8a;
+}
+
+/* Layout Utama */
+.container {
+    max-width: 1250px;
+    margin: 1.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 1.1rem;
+}
+
+/* Form */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.9rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+
+.total-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.85rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-box strong {
+    font-size: 1.2rem;
+    color: #1e3a8a;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Tombol */
+.btn {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.88rem;
+}
+
+.btn-full { width: 100%; }
+.btn-primary { background-color: #2563eb; color: #ffffff; }
+.btn-secondary { background-color: #64748b; color: #ffffff; }
+.btn-warning { background-color: #f59e0b; color: #ffffff; padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+.btn-danger { background-color: #dc2626; color: #ffffff; padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+/* Tabel */
+.table-wrapper { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.sub-lokasi {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.action-group {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.badge-lunas {
+    background-color: #dcfce7;
+    color: #15803d;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Modal Invoice */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.invoice-header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.invoice-header h2 {
+    letter-spacing: 2px;
+    color: #0f172a;
+}
+
+.invoice-header p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.invoice-details {
+    margin: 1rem 0;
+    line-height: 1.7;
+    font-size: 0.92rem;
+}
+
+.invoice-calc {
+    margin-top: 0.6rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+.invoice-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0;
+    font-size: 1.1rem;
+}
+
+.stamp-wrapper {
+    text-align: center;
+    margin: 1.2rem 0;
+}
+
+.stamp-lunas {
+    display: inline-block;
+    border: 3px solid #dc2626;
+    color: #dc2626;
+    font-size: 1.3rem;
+    font-weight: 800;
+    padding: 0.25rem 1.2rem;
+    border-radius: 6px;
+    transform: rotate(-6deg);
+    letter-spacing: 2px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+/* Format Cetak PDF */
+@media print {
+    body * { visibility: hidden; }
+    #printableArea, #printableArea * { visibility: visible; }
+    #printableArea {
+        position: fixed;
+        left: 50%;
+        top: 20px;
+        transform: translateX(-50%);
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+    }
+    .no-print { display: none !important; }
+}
