@@ -175,6 +175,14 @@ async function loadTransactions() {
 
 transactionForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    const yakin = confirm(
+        'Tiket yang sudah diinput tidak dapat dikembalikan. Lanjutkan simpan transaksi?'
+    );
+    if (!yakin) {
+        return;
+    }
+
     const payload = {
         event_id: selectEvent.value,
         nama_pembeli: document.getElementById('nama_pembeli').value,

@@ -1,22 +1,23 @@
+require('dotenv').config();
 const express = require('express');
 const { Pool } = require('pg');
 const cors = require('cors');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Koneksi ke PostgreSQL lokal
+// Koneksi ke PostgreSQL menggunakan variabel dari .env
 const pool = new Pool({
-    user: 'postgres',
-    host: 'localhost',
-    database: 'db_turnamen_voli',
-    password: 'Mmirzak125', // Ganti dengan password PostgreSQL Anda
-    port: 5432,
+  user: process.env.DB_USER || 'postgres',
+  host: process.env.DB_HOST || 'localhost',
+  database: process.env.DB_NAME || 'db_turnamen_voli',
+  password: process.env.DB_PASSWORD,
+  port: Number(process.env.DB_PORT) || 5432,
 });
 
 // ==========================================
