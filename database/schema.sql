@@ -1,6 +1,3 @@
-DROP SCHEMA public CASCADE;
-CREATE SCHEMA public;
-
 CREATE TABLE events (
     id SERIAL PRIMARY KEY,
     nama_turnamen VARCHAR(100) NOT NULL,
