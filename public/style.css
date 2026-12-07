@@ -1,82 +1,160 @@
+/* ==========================================================
+   Manajemen Event & Tiket Bola Voli
+   Tema: lapangan voli (hijau-teal tua) + aksen oranye bola
+   ========================================================== */
+
+:root {
+    --court: #0f3d3e;
+    --court-soft: #1a5457;
+    --ball: #ff7a1a;
+    --ball-soft: #fff1e5;
+    --bg: #eef2f3;
+    --card: #ffffff;
+    --line: #dce5e7;
+    --text: #12292c;
+    --muted: #5b7276;
+    --danger: #c62828;
+    --radius: 12px;
+    --font-body: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-head: 'Poppins', 'DM Sans', 'Segoe UI', sans-serif;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: #f1f5f9;
-    color: #1e293b;
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Navbar */
+button, input, select {
+    font-family: inherit;
+}
+
+/* ---------- Navbar ---------- */
 .navbar {
-    background-color: #1e3a8a;
+    position: relative;
+    background-color: var(--court);
     color: #ffffff;
-    padding: 1rem 2rem;
+    padding: 1.4rem 2rem 1.6rem;
+    overflow: hidden;
+}
+
+/* Garis lapangan voli sebagai latar */
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='160' viewBox='0 0 520 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.10' stroke-width='2'%3E%3Crect x='20' y='14' width='480' height='132'/%3E%3Cpath d='M260 14v132M170 14v132M350 14v132'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right -40px center;
+    background-size: auto 150%;
+    pointer-events: none;
+}
+
+.navbar-inner {
+    position: relative;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.brand {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 1rem;
 }
 
-.role-badge {
-    background-color: rgba(255, 255, 255, 0.18);
-    padding: 0.35rem 0.9rem;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
+.brand-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.10);
 }
 
-/* Tab Bar */
+.brand h1 {
+    font-family: var(--font-head);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.brand p {
+    margin-top: 0.15rem;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Tab Bar ---------- */
 .tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 0.75rem 2rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.7rem 2rem;
 }
 
 .tab-container {
     max-width: 1250px;
     margin: 0 auto;
     display: flex;
-    gap: 0.75rem;
+    gap: 0.4rem;
 }
 
 .tab-btn {
-    padding: 0.55rem 1.2rem;
-    border: 1px solid #cbd5e1;
-    background-color: #f8fafc;
-    color: #334155;
-    border-radius: 6px;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--muted);
+    border-radius: 999px;
     font-weight: 600;
+    font-size: 0.92rem;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.tab-btn:hover {
+    background-color: #f1f5f6;
+    color: var(--text);
 }
 
 .tab-btn.active {
-    background-color: #1e3a8a;
-    color: #ffffff;
-    border-color: #1e3a8a;
+    background-color: var(--ball);
+    color: #1b1209;
 }
 
-/* Layout Utama */
+/* ---------- Layout utama ---------- */
 .container {
     max-width: 1250px;
-    margin: 1.5rem auto;
+    margin: 1.5rem auto 3rem;
     padding: 0 1.5rem;
 }
 
 .grid-layout {
     display: grid;
-    grid-template-columns: 360px 1fr;
+    grid-template-columns: 360px minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
 }
 
 @media (max-width: 900px) {
     .grid-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
+    .navbar { padding: 1.1rem 1.25rem 1.3rem; }
+    .tab-bar { padding: 0.6rem 1.25rem; }
+    .container { padding: 0 1rem; }
+    .brand h1 { font-size: 1.15rem; }
+    .brand p { display: none; }
 }
 
 .hidden {
@@ -84,61 +162,161 @@ body {
 }
 
 .card {
-    background: #ffffff;
-    padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    background: var(--card);
+    padding: 1.6rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(15, 61, 62, 0.04), 0 6px 18px rgba(15, 61, 62, 0.05);
 }
 
-.card h3 {
-    margin-bottom: 1.1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e2e8f0;
+.card-head {
+    margin-bottom: 1.3rem;
+}
+
+.card-head h3 {
+    font-family: var(--font-head);
     font-size: 1.1rem;
+    font-weight: 600;
 }
 
-/* Form */
+.card-sub {
+    margin-top: 0.2rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+}
+
+/* ---------- Form ---------- */
+.form-section {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 1rem 0.2rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+}
+
+.form-section legend {
+    padding: 0 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--court-soft);
+}
+
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.75rem;
+}
+
+/* Baris Tim A vs Tim B */
+.match-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: end;
+}
+
+.vs-chip {
+    margin-bottom: 1.05rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    padding: 0 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--muted);
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
     margin-bottom: 0.9rem;
+    min-width: 0;
 }
 
 .form-group label {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     margin-bottom: 0.3rem;
-    color: #334155;
+    color: var(--text);
 }
 
 .form-group input,
 .form-group select {
-    padding: 0.6rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 0.92rem;
+    width: 100%;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0 0.7rem;
+    border: 1px solid #c5d2d5;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--text);
+    font-size: 0.93rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-group input::placeholder {
+    color: #8ea0a3;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.input-affix:focus-within {
+    outline: none;
+    border-color: var(--court-soft);
+    box-shadow: 0 0 0 3px rgba(26, 84, 87, 0.18);
+}
+
+/* Input dengan awalan "Rp" */
+.input-affix {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid #c5d2d5;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input-affix .affix {
+    display: grid;
+    place-items: center;
+    padding: 0 0.8rem;
+    background: #f1f5f6;
+    border-right: 1px solid #c5d2d5;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.form-group .input-affix input {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    flex: 1;
+}
+
+.form-group .input-affix input:focus {
+    box-shadow: none;
 }
 
 .total-box {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 0.85rem;
-    border-radius: 6px;
+    background-color: var(--ball-soft);
+    border: 1px solid #ffd9b8;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
     margin-bottom: 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    font-size: 0.92rem;
+    color: #6b3a10;
 }
 
 .total-box strong {
-    font-size: 1.2rem;
-    color: #1e3a8a;
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    color: var(--text);
 }
 
 .form-actions {
@@ -147,25 +325,49 @@ body {
     gap: 0.5rem;
 }
 
-/* Tombol */
+.policy-note {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------- Tombol ---------- */
 .btn {
-    padding: 0.6rem 1rem;
+    padding: 0.65rem 1.1rem;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
+    transition: background-color 0.15s, transform 0.05s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn:focus-visible,
+.tab-btn:focus-visible {
+    outline: 3px solid rgba(255, 122, 26, 0.55);
+    outline-offset: 2px;
 }
 
 .btn-full { width: 100%; }
-.btn-primary { background-color: #2563eb; color: #ffffff; }
-.btn-secondary { background-color: #64748b; color: #ffffff; }
-.btn-warning { background-color: #f59e0b; color: #ffffff; padding: 0.35rem 0.65rem; font-size: 0.8rem; }
-.btn-danger { background-color: #dc2626; color: #ffffff; padding: 0.35rem 0.65rem; font-size: 0.8rem; }
-.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+.btn-primary { background-color: var(--court); color: #ffffff; }
+.btn-primary:hover { background-color: var(--court-soft); }
+.btn-secondary { background-color: #e6edee; color: var(--text); }
+.btn-secondary:hover { background-color: #d8e2e4; }
+.btn-warning { background-color: #fff1d6; color: #7a4a00; padding: 0.35rem 0.75rem; font-size: 0.8rem; }
+.btn-warning:hover { background-color: #ffe6b8; }
+.btn-danger { background-color: #fde8e8; color: var(--danger); padding: 0.35rem 0.75rem; font-size: 0.8rem; }
+.btn-danger:hover { background-color: #fbd3d3; }
+.btn-sm { padding: 0.35rem 0.8rem; font-size: 0.8rem; }
 
-/* Tabel */
-.table-wrapper { overflow-x: auto; }
+/* ---------- Tabel ---------- */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
 
 table {
     width: 100%;
@@ -174,21 +376,49 @@ table {
 
 th, td {
     text-align: left;
-    padding: 0.75rem;
-    border-bottom: 1px solid #e2e8f0;
+    padding: 0.8rem 0.75rem;
+    border-bottom: 1px solid var(--line);
     font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #f7fafa;
 }
 
 th {
-    background-color: #f8fafc;
-    color: #475569;
-    font-size: 0.8rem;
-    text-transform: uppercase;
+    background-color: #f4f7f8;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td .vs {
+    margin: 0 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+.nowrap,
+td:last-child {
+    white-space: nowrap;
 }
 
 .sub-lokasi {
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.8rem;
+}
+
+.empty-row {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem 1rem;
 }
 
 .action-group {
@@ -196,34 +426,49 @@ th {
     gap: 0.4rem;
 }
 
-.badge-lunas {
-    background-color: #dcfce7;
-    color: #15803d;
-    padding: 0.25rem 0.65rem;
+/* Badge status */
+.badge-lunas,
+.badge-status {
+    display: inline-block;
+    padding: 0.22rem 0.7rem;
     border-radius: 999px;
     font-size: 0.75rem;
     font-weight: 700;
+    white-space: nowrap;
 }
 
-/* Modal Invoice */
+.badge-lunas { background-color: #dcfce7; color: #166534; }
+.badge-akan-datang { background-color: #e0eefb; color: #1a4f86; }
+.badge-berlangsung { background-color: #ffe9d6; color: #9a4106; }
+.badge-selesai { background-color: #e8eced; color: #4c6064; }
+
+/* ---------- Modal Invoice ---------- */
 .modal {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(10, 32, 34, 0.6);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 100;
+    padding: 1rem;
 }
 
 .modal-content {
     background: #ffffff;
-    padding: 2rem;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 400px;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    padding: 1.8rem;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content hr {
+    border: none;
+    border-top: 2px dashed var(--line);
 }
 
 .invoice-header {
@@ -232,25 +477,49 @@ th {
 }
 
 .invoice-header h2 {
-    letter-spacing: 2px;
-    color: #0f172a;
+    font-family: var(--font-head);
+    letter-spacing: 3px;
+    color: var(--court);
 }
 
 .invoice-header p {
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.9rem;
+    font-weight: 600;
 }
 
 .invoice-details {
     margin: 1rem 0;
-    line-height: 1.7;
     font-size: 0.92rem;
 }
 
-.invoice-calc {
-    margin-top: 0.6rem;
-    color: #475569;
+.invoice-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0;
+}
+
+.invoice-details p strong {
+    color: var(--muted);
+    font-weight: 500;
+    flex: none;
+}
+
+.invoice-details p span {
+    text-align: right;
     font-weight: 600;
+}
+
+.invoice-details p.invoice-calc {
+    display: block;
+    margin-top: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    background: #f4f7f8;
+    border-radius: 8px;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: center;
 }
 
 .invoice-total-row {
@@ -258,7 +527,12 @@ th {
     justify-content: space-between;
     align-items: center;
     margin: 1rem 0;
-    font-size: 1.1rem;
+    font-size: 1rem;
+}
+
+.invoice-total-row strong {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
 }
 
 .stamp-wrapper {
@@ -268,14 +542,20 @@ th {
 
 .stamp-lunas {
     display: inline-block;
-    border: 3px solid #dc2626;
-    color: #dc2626;
+    border: 3px solid var(--danger);
+    color: var(--danger);
     font-size: 1.3rem;
     font-weight: 800;
     padding: 0.25rem 1.2rem;
     border-radius: 6px;
     transform: rotate(-6deg);
     letter-spacing: 2px;
+}
+
+.invoice-policy {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
 }
 
 .modal-actions {
@@ -288,7 +568,11 @@ th {
     flex: 1;
 }
 
-/* Format Cetak PDF */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* ---------- Format Cetak PDF ---------- */
 @media print {
     body * { visibility: hidden; }
     #printableArea, #printableArea * { visibility: visible; }
@@ -301,4 +585,10 @@ th {
         border: 1px solid #cbd5e1;
     }
     .no-print { display: none !important; }
+}
+
+/* Input tanggal di kolom sempit */
+.form-group input[type="date"] {
+    padding: 0 0.45rem 0 0.6rem;
+    font-size: 0.88rem;
 }

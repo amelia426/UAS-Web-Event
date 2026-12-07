@@ -4,64 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Event & Tiket Bola Voli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="navbar">
-        <h2>Manajemen Event & Tiket Bola Voli</h2>
-        <span class="role-badge">Mode Admin</span>
+        <div class="navbar-inner">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="44" height="44">
+                        <circle cx="24" cy="24" r="22" fill="#ff7a1a"/>
+                        <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+                            <path d="M24 2c-1 9 3 16 10 21"/>
+                            <path d="M4.5 33c8-1 15-6 17-13"/>
+                            <path d="M43 33c-7-3-12-9-12-17"/>
+                            <path d="M10 10c5 4 7 9 7 14"/>
+                            <path d="M38 38c-6-1-11 0-15 4"/>
+                        </g>
+                    </svg>
+                </span>
+                <div>
+                    <h1>Manajemen Event & Tiket Bola Voli</h1>
+                    <p></p>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <div class="tab-bar">
+    <nav class="tab-bar" aria-label="Menu utama">
         <div class="tab-container">
             <button class="tab-btn" id="tabEventBtn" onclick="switchTab('event')">Kelola Event</button>
             <button class="tab-btn active" id="tabTransBtn" onclick="switchTab('transaksi')">Transaksi & Invoice</button>
         </div>
-    </div>
+    </nav>
 
     <main class="container">
         <!-- TAB 1: KELOLA EVENT BOLA VOLI -->
         <div id="eventSection" class="grid-layout hidden">
             <section class="card">
-                <h3 id="eventFormTitle">Tambah Jadwal Pertandingan</h3>
+                <div class="card-head">
+                    <h3 id="eventFormTitle">Tambah Jadwal Pertandingan</h3>
+                    <p class="card-sub">Isi data pertandingan, lalu simpan.</p>
+                </div>
                 <form id="eventForm">
                     <input type="hidden" id="eventId">
-                    <div class="form-group">
-                        <label for="nama_turnamen">Nama Turnamen</label>
-                        <input type="text" id="nama_turnamen" required placeholder="Contoh: Proliga 2026">
-                    </div>
-                    <div class="form-row">
+
+                    <fieldset class="form-section">
+                        <legend>Pertandingan</legend>
                         <div class="form-group">
-                            <label for="tim_a">Tim A</label>
-                            <input type="text" id="tim_a" required placeholder="Tim Tuan Rumah">
+                            <label for="nama_turnamen">Nama Turnamen</label>
+                            <input type="text" id="nama_turnamen" required placeholder="Contoh: Proliga 2026">
+                        </div>
+                        <div class="match-row">
+                            <div class="form-group">
+                                <label for="tim_a">Tim A</label>
+                                <input type="text" id="tim_a" required placeholder="Tuan rumah">
+                            </div>
+                            <span class="vs-chip" aria-hidden="true">VS</span>
+                            <div class="form-group">
+                                <label for="tim_b">Tim B</label>
+                                <input type="text" id="tim_b" required placeholder="Tamu">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-section">
+                        <legend>Waktu & tempat</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tanggal">Tanggal</label>
+                                <input type="date" id="tanggal" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Status</label>
+                                <select id="status">
+                                    <option value="Akan Datang">Akan Datang</option>
+                                    <option value="Berlangsung">Berlangsung</option>
+                                    <option value="Selesai">Selesai</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="form-group">
-                            <label for="tim_b">Tim B</label>
-                            <input type="text" id="tim_b" required placeholder="Tim Tamu">
+                            <label for="lokasi">Lokasi GOR / Stadion</label>
+                            <input type="text" id="lokasi" required placeholder="Contoh: GOR Jatidiri">
                         </div>
-                    </div>
-                    <div class="form-row">
+                    </fieldset>
+
+                    <fieldset class="form-section">
+                        <legend>Tiket</legend>
                         <div class="form-group">
-                            <label for="tanggal">Tanggal</label>
-                            <input type="date" id="tanggal" required>
+                            <label for="harga_tiket">Harga Tiket</label>
+                            <div class="input-affix">
+                                <span class="affix">Rp</span>
+                                <input type="number" id="harga_tiket" required min="0" placeholder="50000">
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="harga_tiket">Harga Tiket (Rp)</label>
-                            <input type="number" id="harga_tiket" required placeholder="50000">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="lokasi">Lokasi GOR / Stadion</label>
-                        <input type="text" id="lokasi" required placeholder="Contoh: GOR Jatidiri">
-                    </div>
-                    <div class="form-group">
-                        <label for="status">Status</label>
-                        <select id="status">
-                            <option value="Akan Datang">Akan Datang</option>
-                            <option value="Berlangsung">Berlangsung</option>
-                            <option value="Selesai">Selesai</option>
-                        </select>
-                    </div>
+                    </fieldset>
+
                     <div class="form-actions">
                         <button type="submit" class="btn btn-primary btn-full" id="eventSubmitBtn">Simpan Event</button>
                         <button type="button" class="btn btn-secondary btn-full hidden" id="cancelEditBtn">Batal Edit</button>
@@ -70,7 +111,10 @@
             </section>
 
             <section class="card">
-                <h3>Daftar Pertandingan Voli</h3>
+                <div class="card-head">
+                    <h3>Daftar Pertandingan Voli</h3>
+                    <p class="card-sub">Semua jadwal yang sudah tersimpan, diurutkan dari tanggal terdekat.</p>
+                </div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
@@ -79,6 +123,7 @@
                                 <th>Pertandingan</th>
                                 <th>Tanggal & Lokasi</th>
                                 <th>Harga Tiket</th>
+                                <th>Status</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
@@ -91,7 +136,10 @@
         <!-- TAB 2: TRANSAKSI & INVOICE -->
         <div id="transaksiSection" class="grid-layout">
             <section class="card">
-                <h3>Input Transaksi Tiket</h3>
+                <div class="card-head">
+                    <h3>Input Transaksi Tiket</h3>
+                    <p class="card-sub">Pilih pertandingan, isi pembeli dan jumlah tiket.</p>
+                </div>
                 <form id="transactionForm">
                     <div class="form-group">
                         <label for="selectEvent">Pilih Pertandingan</label>
@@ -106,7 +154,7 @@
                         <input type="number" id="jumlah_tiket" min="1" value="1" required>
                     </div>
                     <div class="total-box">
-                        <span>Total Harga:</span>
+                        <span>Total Harga</span>
                         <strong id="displayTotal">Rp 0</strong>
                     </div>
                     <button type="submit" class="btn btn-primary btn-full">Simpan Transaksi</button>
@@ -115,7 +163,10 @@
             </section>
 
             <section class="card">
-                <h3>Daftar Transaksi & Invoice</h3>
+                <div class="card-head">
+                    <h3>Daftar Transaksi & Invoice</h3>
+                    <p class="card-sub">Riwayat pembelian tiket. Klik Invoice untuk melihat atau mencetak.</p>
+                </div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
@@ -144,14 +195,14 @@
             </div>
             <hr>
             <div class="invoice-details">
-                <p><strong>Pembeli:</strong> <span id="invBuyer"></span></p>
-                <p><strong>Turnamen:</strong> <span id="invEvent"></span></p>
-                <p><strong>Lokasi & Tanggal:</strong> <span id="invLocation"></span></p>
+                <p><strong>Pembeli</strong> <span id="invBuyer"></span></p>
+                <p><strong>Turnamen</strong> <span id="invEvent"></span></p>
+                <p><strong>Lokasi & Tanggal</strong> <span id="invLocation"></span></p>
                 <p class="invoice-calc" id="invCalc"></p>
             </div>
             <hr>
             <div class="invoice-total-row">
-                <span>Total Bayar:</span>
+                <span>Total Bayar</span>
                 <strong id="invTotal">Rp 0</strong>
             </div>
             <div class="stamp-wrapper">

@@ -5,6 +5,25 @@ function formatRupiah(angka) {
     return 'Rp ' + Number(angka).toLocaleString('id-ID');
 }
 
+// Ubah nilai tanggal dari database menjadi format YYYY-MM-DD (memakai zona waktu lokal,
+// supaya tanggal tidak mundur satu hari)
+function formatTanggalInput(nilai) {
+    const d = new Date(nilai);
+    const bulan = String(d.getMonth() + 1).padStart(2, '0');
+    const hari = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${bulan}-${hari}`;
+}
+
+// Tampilan tanggal untuk tabel, contoh: 20 Des 2026
+function formatTanggalTampil(nilai) {
+    return new Date(nilai).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function badgeStatusEvent(status) {
+    const kelas = String(status || 'Akan Datang').toLowerCase().replace(/\s+/g, '-');
+    return `<span class="badge-status badge-${kelas}">${status || 'Akan Datang'}</span>`;
+}
+
 // ==========================================
 // 1. NAVIGASI TAB
 // ==========================================
@@ -39,14 +58,18 @@ async function loadEvents() {
     eventsCache = await res.json();
 
     eventTableBody.innerHTML = '';
+    if (eventsCache.length === 0) {
+        eventTableBody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada jadwal pertandingan. Tambahkan lewat form di samping.</td></tr>';
+    }
     eventsCache.forEach(ev => {
-        const tgl = new Date(ev.tanggal).toISOString().split('T')[0];
+        const tgl = formatTanggalTampil(ev.tanggal);
         const row = document.createElement('tr');
         row.innerHTML = `
             <td><strong>${ev.nama_turnamen}</strong></td>
-            <td>${ev.tim_a} vs ${ev.tim_b}</td>
+            <td>${ev.tim_a}<span class="vs">VS</span>${ev.tim_b}</td>
             <td>${tgl}<br><span class="sub-lokasi">${ev.lokasi}</span></td>
-            <td>${formatRupiah(ev.harga_tiket)}</td>
+            <td class="nowrap">${formatRupiah(ev.harga_tiket)}</td>
+            <td>${badgeStatusEvent(ev.status)}</td>
             <td>
                 <div class="action-group">
                     <button class="btn btn-warning" onclick='editEvent(${JSON.stringify(ev)})'>Edit</button>
@@ -100,7 +123,7 @@ window.editEvent = (ev) => {
     document.getElementById('nama_turnamen').value = ev.nama_turnamen;
     document.getElementById('tim_a').value = ev.tim_a;
     document.getElementById('tim_b').value = ev.tim_b;
-    document.getElementById('tanggal').value = new Date(ev.tanggal).toISOString().split('T')[0];
+    document.getElementById('tanggal').value = formatTanggalInput(ev.tanggal);
     document.getElementById('lokasi').value = ev.lokasi;
     document.getElementById('harga_tiket').value = ev.harga_tiket;
     document.getElementById('status').value = ev.status;
@@ -156,14 +179,17 @@ async function loadTransactions() {
     const res = await fetch(`${API_URL}/transactions`);
     const transactions = await res.json();
     transactionTableBody.innerHTML = '';
+    if (transactions.length === 0) {
+        transactionTableBody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada transaksi tiket.</td></tr>';
+    }
 
     transactions.forEach(tr => {
         const row = document.createElement('tr');
         row.innerHTML = `
             <td><strong>${tr.no_invoice}</strong></td>
             <td>${tr.nama_pembeli}</td>
-            <td>${tr.tim_a} vs ${tr.tim_b}</td>
-            <td>${formatRupiah(tr.total_bayar)}</td>
+            <td>${tr.tim_a}<span class="vs">VS</span>${tr.tim_b}</td>
+            <td class="nowrap">${formatRupiah(tr.total_bayar)}</td>
             <td><span class="badge-lunas">${tr.status_bayar}</span></td>
             <td>
                 <button class="btn btn-primary btn-sm" onclick='openInvoice(${JSON.stringify(tr)})'>Invoice</button>
@@ -207,7 +233,7 @@ transactionForm.addEventListener('submit', async (e) => {
 });
 
 window.openInvoice = (tr) => {
-    const tgl = new Date(tr.tanggal).toISOString().split('T')[0];
+    const tgl = formatTanggalTampil(tr.tanggal);
     document.getElementById('invNumber').textContent = tr.no_invoice;
     document.getElementById('invBuyer').textContent = tr.nama_pembeli;
     document.getElementById('invEvent').textContent = `${tr.nama_turnamen}: ${tr.tim_a} vs ${tr.tim_b}`;
